@@ -9,7 +9,7 @@ button:hover{background:#eef4ef}button:active{transform:scale(.94)}button:disabl
 section{margin:10px auto 0;font-size:13px;color:#65746f;font-variant-numeric:tabular-nums}
 #meter{background:#e6e7e0;height:5px;border-radius:8px;flex:1}#fill{height:100%;background:#399881;border-radius:8px;transition:width .3s}
 #window{width:min(96vw,max(240px,100svh - 272px),610px);display:block;margin:clamp(5px,3svh,28px) auto 0;touch-action:manipulation;overflow:hidden}
-body{overflow-x:hidden}g{cursor:pointer;outline:none}g:focus-visible,.hint{color:#139779!important}.hint{animation:blink .8s infinite alternate}@keyframes blink{to{opacity:.4}}
+body{overflow-x:hidden}g{cursor:pointer;outline:none}.hint{color:#139779!important}.hint{animation:blink .8s infinite alternate}@keyframes blink{to{opacity:.4}}
 p{color:#62716f;font-size:14px;min-height:21px;margin:12px 0 20px}footer{justify-content:center;gap:26px}.primary{background:#205f54;color:white;border:none;width:60px;height:60px}.primary:hover{background:#287768}
 small{display:block;margin-top:18px;font-size:10px;letter-spacing:2px;color:#788681}
 dialog{background:#faf9f5;color:inherit;border:none;border-radius:24px;width:min(90vw,380px);padding:24px}dialog::backdrop{background:#14282950;backdrop-filter:blur(5px)}dialog p{line-height:1.6}dialog .primary{width:auto;padding:0 24px;border-radius:30px;height:46px}#levels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:45vh;overflow:auto}#levels button{width:100%;border-radius:14px}
@@ -27,10 +27,13 @@ dialog{background:#faf9f5;color:inherit;border:none;border-radius:24px;width:min
 #samples{grid-template-columns:repeat(3,1fr)}
 #mix{display:flex;align-items:center;accent-color:#205f54}
 #volume{flex:1;min-width:0;margin-left:14px}
-</style><main><header><button id=sound></button><button id=level></button><button id=help aria-label="How to play">?</button></header>
+main,main *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage{display:grid;justify-items:center}#level{height:32px;padding:0 6px}#lives{color:#d45446;letter-spacing:3px;font:18px/18px system-ui}#lives span{color:#d6d7d4}
+#board g:focus-visible{outline:1px dashed #205f54;outline-offset:1px}
+</style><main><header><button id=sound></button><div class=stage><button id=level></button><div id=lives role=img></div></div><button id=help aria-label="How to play">?</button></header>
 <section><span id=difficulty></span><div id=meter><div id=fill></div></div><span id=count></span><button id=zoom aria-label="Toggle puzzle zoom">1×</button></section>
 <div id=window><svg id=board aria-label="Arrow puzzle"></svg></div>
 <p id=status role=status></p>
 <footer><button id=restart aria-label="Restart"></button><button id=hint class=primary aria-label="Hint"></button><button id=undo aria-label="Undo"></button></footer>
 <small>ARROW FLUX · ODUO GAMES</small></main><dialog id=modal></dialog>
-<script src="arrow-flux-game.js?v=10"></script></html>
+<script src="arrow-flux-game.js?v=11"></script></html>

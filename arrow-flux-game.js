@@ -188,7 +188,7 @@ try{
 let unlocked=saved.unlocked||1,l=unlocked,mute=!!saved.mute,game,historyList,mistakes,hints,ctx,busy
 function save(){
 
- const resume=busy?null:{version:5,l,mistakes,hints,moves:historyList.map(p=>game.pieces.indexOf(p))}
+ const resume=busy?null:{version:5,hearts:true,l,mistakes,hints,moves:historyList.map(p=>game.pieces.indexOf(p))}
  try{localStorage.fluxLayouts5=JSON.stringify(Array.from(seen,([k,l])=>[k,l,choices.get(l)]))}catch{}
  try{localStorage.fluxPaper=JSON.stringify({unlocked,mute,resume})}catch{}}
 const textures=[
@@ -377,12 +377,29 @@ function draw(){
   g.setAttribute('aria-label','Arrow '+(j+1)+' '+['right','down','left','up'][p.d])
   let path=ink(p.a)
   g.innerHTML='<path d="'+path+'" stroke="transparent" stroke-width="49" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="'+path+'" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path transform="translate('+x+' '+y+') rotate('+90*p.d+')" d="M-9 -10 L11 0 -9 10 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="currentColor"/>'
-  g.onclick=()=>move(p);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();move(p)}}
+  g.onclick=()=>move(p);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)move(p)}}
   board.append(g)
  })
  update()
 }
+let pulse
+function hearts(){
+ const left=3-mistakes
+ $('lives').innerHTML='♥'.repeat(left)+'<span>'+'♥'.repeat(mistakes)+'</span>'
+ $('lives').setAttribute('aria-label',left+' lives left')
+}
+function endAttempt(delay){
+ busy=true
+ board.inert=true
+ document.querySelectorAll('main button').forEach(b=>b.disabled=true)
+ const current=game
+ setTimeout(()=>{
+  if(game!==current)return
+  show('Game over','All three lives used. Try level '+l+' again with three fresh hearts.','Restart level',()=>start(l))
+ },delay)
+}
 function update(){
+ hearts()
  let total=game.pieces.length,k=historyList.length
  $('level').textContent='Level '+l
  $('difficulty').textContent=shapes[shape(l)]+['',' · HARD',' · EXTREME HARD'][tier(l)]
@@ -400,6 +417,8 @@ function zoom(active){
 }
 $('zoom').onclick=()=>zoom(!$('window').classList.contains('zoomed'))
 function start(num,resume){studio.stop();
+ board.inert=false
+ document.querySelectorAll('main button').forEach(b=>b.disabled=false)
  modal.close();for(const id of ["level","help","restart","hint"])$(id).disabled=false;l=num;busy=false;game=generate(l);historyList=[];mistakes=hints=0
  if(resume?.version===5){
   for(const index of resume.moves){
@@ -407,22 +426,36 @@ function start(num,resume){studio.stop();
    if(!p||p.gone||blocker(p))break
    p.gone=true;historyList.push(p)
   }
-  mistakes=resume.mistakes;hints=resume.hints
+  mistakes=resume.hearts?resume.mistakes:0;hints=resume.hints
  }
  $('fill').style.transition='none'
  draw();zoom(false);$('zoom').hidden=game.n<14;save()
  $('fill').getBoundingClientRect()
  $('fill').style.transition=''
  say(historyList.length?'Welcome back.':l===1?inputVerb+' an arrow with a clear path out.':l===2?'Follow the tip. Choose anywhere on the line.':l===3?'A blocked arrow can move once its path clears.':l===4?inputVerb+' the bulb if you need a hint.':l===5?'Your first hard puzzle. Take your time.':l===20?inputVerb+' 1× to zoom, then drag to explore.':'')
+ if(mistakes===3)endAttempt(0)
 }
 function move(p){
- if(busy||p.gone)return
+ if(busy||p.gone||p.el.parentNode!==board)return
  studio.start();let b=blocker(p),g=p.el,[dx,dy]=dirs[p.d]
  if(b){
-  mistakes++;save();tone(238,2,.128);say('Clear the highlighted arrow first.')
-  b.el.animate([{color:'#202b36'},{color:'#cd754c',offset:.2},{color:'#cd754c',offset:.7},{color:'#202b36'}],900)
-  g.animate([{transform:'none'},{transform:'translate('+dx*8+'px,'+dy*8+'px)'},{transform:'none'}],220);return
+  mistakes++;hearts();save()
+  board.querySelectorAll('.hint').forEach(node=>node.classList.remove('hint'))
+  pulse?.cancel()
+  const shift=matchMedia('(prefers-reduced-motion: reduce)').matches?0:5
+  const pose=v=>'translate('+dx*v+'px,'+dy*v+'px)'
+  pulse=g.animate([
+   {color:'#202b36',transform:pose(0)},
+   {color:'#dc6449',transform:pose(shift),offset:.16},
+   {color:'#dc6449',transform:pose(-shift*.38),offset:.42},
+   {color:'#202b36',transform:pose(0)}
+  ],{duration:440,easing:'ease-out'})
+  tone(238,2,.128)
+  say(['','Blocked. Two lives left.','Blocked. One life left.','No lives left.'][mistakes])
+  if(mistakes===3)endAttempt(450)
+  return
  }
+ pulse?.cancel()
  p.gone=true;historyList.push(p);g.style.color='#27977d';update()
  g.style.pointerEvents='none';g.removeAttribute('tabindex');g.classList.remove('hint')
  const line=g.children[1],head=g.lastChild,len=line.getTotalLength()
@@ -461,7 +494,7 @@ $('hint').onclick=()=>{
 }
 $('undo').onclick=()=>{if(!busy&&historyList.length){historyList.pop().gone=false;draw();save();say('Last arrow restored.')}}
 $('restart').onclick=()=>start(l)
-$('help').onclick=()=>show('How to play',inputVerb+' anywhere on an arrow to send it off the board. Its tip needs a clear path to the edge. If another arrow blocks it, free that one first.','Got it',()=>modal.close())
+$('help').onclick=()=>show('How to play',inputVerb+' anywhere on an arrow to send it off the board. Its tip needs a clear path to the edge. If another arrow blocks it, free that one first. Each blocked tap costs one of three lives.','Got it',()=>modal.close())
 $('level').onclick=()=>{
 
  show('Choose a level','<span id="levels"></span>','Back',()=>modal.close())
