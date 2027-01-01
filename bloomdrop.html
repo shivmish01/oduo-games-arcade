@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="author" content="Oduo Games"><script src="bloomdrop-bridge.js" data-game="bloomdrop"></script><title>Bloomdrop · Oduo Games</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#cae6bc url(bloomdrop-garden.png) center/100% 100% no-repeat;color:#164f43;font:800 16px ui-rounded,"Arial Rounded MT Bold",system-ui;text-align:center;user-select:none}
+main{position:relative;height:100dvh;max-width:900px;margin:auto;display:grid;grid-template-rows:17% 9% 1fr 8% 12%;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-evenly}
+h1{font:italic 1000 min(10vw,6vh,58px) ui-rounded,system-ui;letter-spacing:-.065em;line-height:1.15;margin:0;color:#fffad7;paint-order:stroke fill;-webkit-text-stroke:.17em #165944;filter:drop-shadow(0 3px #103d33) drop-shadow(0 2px 2px #633e2666);transform:rotate(-4deg)}
+small{display:inline-block;font-size:clamp(10px,1.45vh,14px);letter-spacing:.14em;text-transform:uppercase}
+header small{background:#ac4322;color:#fffad7;border-radius:8px;padding:4px 10px;transform:rotate(-3deg)}
+button{font:inherit;color:inherit;cursor:pointer;background:linear-gradient(#fffde3,#ffe29c);border:2px solid #814622;border-radius:30px;box-shadow:0 3px #864320,0 6px 6px #52270944,inset 0 2px white,inset 0 -3px #f6b556;min-width:44px;min-height:44px}
+button:active{filter:brightness(1.14)}button:disabled{color:#997e56}
+header button,.gold,#next{background:linear-gradient(#36ac84,#116555);border-color:#104638;color:#fff8d8;box-shadow:0 3px #0f4437,inset 0 2px #89ebaf,inset 0 -3px #155749,0 6px 7px #33180144}
+header button{font-size:23px;width:48px;height:48px}
+footer button,#next{width:29%;max-width:155px;height:clamp(44px,6.4vh,56px);font-size:clamp(13px,4vw,17px)}
+#info,#msg{justify-self:center;background:#fff9dbed;border:2px solid #fffce9;border-radius:25px;box-shadow:0 3px 0 #85421b44;padding:5px 16px}
+#info{font-size:clamp(17px,2.6vh,25px)}
+#info small{margin-left:12px;color:#aa4620;letter-spacing:.06em}
+#board{display:grid;align-content:space-around;height:100%}
+.row{justify-content:center;gap:calc(var(--w)*.21)}
+.tube{position:relative;width:var(--w);height:calc(var(--w)*2.42);min-width:0;min-height:0;border:none;background:none;box-shadow:none;padding:0;transition:transform .17s;filter:drop-shadow(0 5px 3px #21453444)}
+.tube:after{content:"";position:absolute;inset:-3% -10%}
+.tube svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.glass{position:absolute;inset:19% 6% 4%;border-radius:14% / 8%;overflow:hidden;display:flex;flex-direction:column-reverse}
+i{height:25%;display:grid;place-items:center;font:normal calc(var(--w)*.26) Georgia;color:#37183499;background:linear-gradient(90deg,#48214422,transparent 35%,#fff1 60%,#37135133),var(--c);box-shadow:inset 0 -4px 6px #5b093022,inset 0 2px #ffffff75}
+i:last-child{border-radius:50% 50% 0 0 / 13% 13% 0 0;box-shadow:inset 0 5px #fff6}
+.up{transform:translateY(-10%);filter:drop-shadow(0 0 5px white) drop-shadow(0 0 7px #ff9013)}
+.done:before{content:'';position:absolute;top:-4%;left:30%;width:40%;height:9%;background:linear-gradient(90deg,#ad5132,#ffc16a,#bf6030);border:2px solid #743418;border-radius:4px}
+#msg{transform:translateY(1.6vh);font-size:clamp(11px,3.3vw,15px);padding:6px 11px}
+dialog{width:min(92vw,410px);border:4px solid #c68743;border-radius:26px;background:#fff7d9;color:inherit;padding:22px;max-height:91dvh}
+dialog::backdrop{background:#103b3299;backdrop-filter:blur(5px)}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+#grid button{min-width:0;border-radius:12px}
+@media(min-aspect-ratio:4/5){body{background-size:cover;background-position:center 46%}}
+@media(max-height:500px){main{grid-template-rows:16% 10% 1fr 8% 12%}header small{display:none}h1{font-size:30px}#info,#msg{padding:1px 10px;font-size:13px}header button{height:44px}}
+</style>
+<link rel=stylesheet href=bloomdrop-orchard.css><main>
+<header><button id=menu aria-label="Levels">⠿</button><div><h1>Bloomdrop</h1><small>Water Color Sort · Oduo Games</small></div><button id=sound aria-label="Toggle sound">♪</button></header>
+<div id=info></div><section id=board></section><div id=msg role=status></div>
+<footer><button id=undo>↶ Undo</button><button id=reset>↻ Restart</button><button id=marks>◇ Marks</button></footer></main>
+<dialog></dialog><dialog id=garden></dialog><script src=bloomdrop-orchard.js></script>
+<script src=bloomdrop-levels.js></script><script src=bloomdrop-pour.js></script><script src=bloomdrop-game.js></script></html>

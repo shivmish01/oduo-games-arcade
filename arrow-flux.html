@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="author" content="Oduo Games"><script src="arrow-flux-bridge.js" data-game="arrow-flux"></script><title>Arrow Flux · Oduo Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202b36;font:500 15px system-ui;text-align:center;min-height:100svh;display:grid;place-items:center}
+main{width:min(96vw,610px);padding:12px 0}header,footer,section{display:flex;align-items:center;justify-content:space-between;margin:auto;width:88%;gap:12px}
+button{background:white;border:1px solid #e6e5df;box-shadow:0 3px 5px #25364409;border-radius:50%;color:inherit;font:inherit;width:48px;height:48px;cursor:pointer;touch-action:manipulation;display:inline-grid;place-items:center}
+button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:hover{background:#eef4ef}button:active{transform:scale(.94)}button:disabled{opacity:.38}
+#level{font:bold 24px system-ui;letter-spacing:-1px;width:auto;background:none;border:none;box-shadow:none}
+section{margin:10px auto 0;font-size:13px;color:#65746f;font-variant-numeric:tabular-nums}
+#meter{background:#e6e7e0;height:5px;border-radius:8px;flex:1}#fill{height:100%;background:#399881;border-radius:8px;transition:width .3s}
+#window{width:min(96vw,max(240px,100svh - 272px),610px);display:block;margin:clamp(5px,3svh,28px) auto 0;touch-action:manipulation;overflow:hidden}
+body{overflow-x:hidden}g{cursor:pointer;outline:none}g:focus-visible,.hint{color:#139779!important}.hint{animation:blink .8s infinite alternate}@keyframes blink{to{opacity:.4}}
+p{color:#62716f;font-size:14px;min-height:21px;margin:12px 0 20px}footer{justify-content:center;gap:26px}.primary{background:#205f54;color:white;border:none;width:60px;height:60px}.primary:hover{background:#287768}
+small{display:block;margin-top:18px;font-size:10px;letter-spacing:2px;color:#788681}
+dialog{background:#faf9f5;color:inherit;border:none;border-radius:24px;width:min(90vw,380px);padding:24px}dialog::backdrop{background:#14282950;backdrop-filter:blur(5px)}dialog p{line-height:1.6}dialog .primary{width:auto;padding:0 24px;border-radius:30px;height:46px}#levels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:45vh;overflow:auto}#levels button{width:100%;border-radius:14px}
+@media(max-height:530px) and (orientation:landscape){main{width:96vw;display:grid;grid-template-columns:1fr 45%;align-items:center}#board{grid-area:1/1/6/2;width:min(90svh,48vw);margin:auto}footer,header{gap:4px;width:100%}#level{font-size:18px}}
+
+
+#difficulty{font-weight:700;font-size:12px} #board{touch-action:pinch-zoom} @media(max-width:360px){section{gap:6px}#difficulty{font-size:10px}}#window{aspect-ratio:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#board{width:100%;display:block;touch-action:manipulation}
+#window.zoomed #board{width:210%}
+#zoom{width:34px;height:30px;font-size:12px}
+#zoom[hidden]{display:none}
+#sounds,#samples,#mix{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:18px 0}
+#tabs{display:flex;gap:6px;margin-bottom:10px}#tabs button{flex:1;border-radius:12px;height:38px}#tabs [aria-pressed=true]{background:#d4eee5;color:#205f54}#current{font-size:13px;color:#526964}#sounds{max-height:36svh;overflow:auto}#sounds button,#samples button{width:auto;height:44px;border-radius:12px;font-size:13px}
+#sounds [aria-pressed=true]{background:#205f54;color:white}
+#samples{grid-template-columns:repeat(3,1fr)}
+#mix{display:flex;align-items:center;accent-color:#205f54}
+#volume{flex:1;min-width:0;margin-left:14px}
+</style><main><header><button id=sound></button><button id=level></button><button id=help aria-label="How to play">?</button></header>
+<section><span id=difficulty></span><div id=meter><div id=fill></div></div><span id=count></span><button id=zoom aria-label="Toggle puzzle zoom">1×</button></section>
+<div id=window><svg id=board aria-label="Arrow puzzle"></svg></div>
+<p id=status role=status></p>
+<footer><button id=restart aria-label="Restart"></button><button id=hint class=primary aria-label="Hint"></button><button id=undo aria-label="Undo"></button></footer>
+<small>ARROW FLUX · ODUO GAMES</small></main><dialog id=modal></dialog>
+<script src="arrow-flux-game.js?v=10"></script></html>
