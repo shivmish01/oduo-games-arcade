@@ -1,17 +1,7 @@
-const inputVerb=matchMedia('(pointer: coarse)').matches?'Tap':'Click'
 const $=id=>document.getElementById(id), board=$('board'),dialog=document.querySelector('dialog')
-const colors=['#ff4051','#18d5e8','#ffca36','#69dc38','#ae7aff','#ff892c','#ff8de4','#4873ff','#019676','#fff7da'],symbols='♥●✦▲◆■✿★☀✚'
-let ctx,mute=false,marks=true,level=0,openLevel=0,b,historyList,selected=-1
+const colors=['#ff142d','#00e2f4','#ffca36','#69dc38','#ae7aff','#ff892c','#ff8de4','#4873ff','#019676','#fff7da'],symbols='♥●✦▲◆■✿★☀✚'
+let mute=false,marks=true,level=0,openLevel=0,b,historyList,selected=-1
 try{openLevel=Number(localStorage.moonwell1)||0}catch{}
-function fx(f){
- if(studio.quiet||mute||!window.AudioContext)return
- ctx??=new AudioContext();ctx.resume()
- for(let i=0;i<(f===360?4:1);i++){
- let o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime+i*.052
- o.frequency.setValueAtTime(f+i*57,t);o.frequency.exponentialRampToValueAtTime(f*1.65+i*48,t+.09)
- v.gain.setValueAtTime(.001,t);v.gain.linearRampToValueAtTime(f===360 ? .047 : .017,t+.009);v.gain.exponentialRampToValueAtTime(.001,t+.13)
- o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+.14)
- }}
 function size(){
 
  const n=b.length,rows=n<=5||innerWidth>innerHeight*1.45?1:2
@@ -20,12 +10,18 @@ function size(){
 }
 const full=x=>/^(.)\1{3}$/.test(x)
 function start(l){studio.stop();
+ audioFX.stop()
  document.querySelectorAll(".drop").forEach(d=>d.remove());dialog.close();level=l;b=levels[l].slice();historyList=[];selected=-1;size();draw()
+}
+function hint(){
+ if(level===0&&!historyList.length)return selected<0?'Pick a bottle':(matchMedia('(pointer: coarse)').matches?'Now tap the empty bottle':'Now click the empty bottle')
+ if(level<3)return selected>=0?'Match the top color or pour into an empty bottle':'One color per bottle'
+ return ''
 }
 function draw(note){
  $('info').innerHTML='Level '+(level+1)+'<small>'+historyList.length+(historyList.length===1?" move":" moves")+"</small>"
  $('undo').disabled=!historyList.length
- $('msg').textContent=note||(selected>=0?inputVerb+' an empty bottle or match the top color.':level===0?inputVerb+' a bottle to lift it.':'Sort each color into its own bottle')
+ $('msg').textContent=note||hint()
  board.replaceChildren()
  let row
  b.forEach((x,i)=>{
@@ -33,17 +29,18 @@ function draw(note){
  let t=document.createElement('button')
  t.className='tube'+(selected===i?' up':'')+(full(x)?' done':'')
  t.setAttribute('aria-label','Bottle '+(i+1)+', '+(x?[...x].reverse().map(c=>['rose','cyan','yellow','green','purple','orange','pink','blue','teal','cream'][c]).join(', '):'empty'))
- t.innerHTML='<svg viewBox="0 0 100 242"><path d="M26 10V26Q26 30 15 35Q2 41 2 58V218Q2 240 24 240H76Q98 240 98 218V58Q98 41 85 35Q74 30 74 26V10Z" fill="#ecffff" fill-opacity=".48" stroke="#225858" stroke-width="4"/></svg><span class=glass>'+[...x].map(c=>'<i style="--c:'+colors[c]+'">'+(marks?symbols[c]:'')+'</i>').join('')+'</span><svg viewBox="0 0 100 242"><rect x="19" y="1" width="62" height="15" rx="7" fill="#b3e3d7" stroke="#225858" stroke-width="4"/><path d="M27 6H61M12 70V55Q12 46 21 43L31 38M12 83V103" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" opacity=".88"/><path d="M90 112V216Q90 230 79 230H24" stroke="white" opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/></svg>' 
+ t.innerHTML='<span class=glass>'+[...x].map(c=>crystal.band(c)).join('')+'</span>'+(full(x)?'<span class=seal></span>':'')
  t.onclick=()=>tap(i);row.append(t)
  })
 }
 function tap(i){
+ audioFX.unlock()
  if(stopPour){stopPour();if(dialog.open||$("garden").open)return}
  studio.start();let j=selected,x=b[j],y=b[i]
- if(j<0||i===j){selected=j<0&&y?i:-1;fx(540);draw();return}
+ if(j<0||i===j){selected=j<0&&y?i:-1;draw();return}
  let c=x.at(-1)
  if(y.length===4||y&&y.at(-1)!==c){
- fx(124);draw(y.length===4?'That bottle is full. Choose another.':'Choose an empty bottle or match the top color.')
+ draw(y.length===4?'That bottle’s full!':'The top colors need to match')
  board.querySelectorAll('button')[i].animate({translate:['-4px','4px','0']},170);return}
  const source=x,destination=y
  historyList.push(b.slice())
@@ -60,7 +57,7 @@ function checkWin(){
  $('next').onclick=()=>start((level+1)%levels.length);dialog.showModal()
  }}
 $('menu').onclick=()=>{
- dialog.innerHTML='<h2>Choose a level</h2><div id=grid></div><button id=visit>Gardens</button><button id=back> Back </button>'
+ dialog.innerHTML='<h2>Pick a level</h2><div id=grid></div><button id=visit>My gardens</button><button id=back> Back </button>'
  levels.forEach((_,i)=>{let t=document.createElement('button');t.textContent=i+1;t.disabled=i>openLevel;t.className=i===level?'gold':'';t.onclick=()=>start(i);$('grid').append(t)})
  $('visit').onclick=()=>{dialog.close();showGarden(false)}
  $('back').onclick=()=>dialog.close();dialog.showModal()
@@ -68,8 +65,8 @@ $('menu').onclick=()=>{
 dialog.oncancel=e=>{if($('next'))e.preventDefault()}
 $('reset').onclick=()=>start(level)
 $('undo').onclick=()=>{if(historyList.length){b=historyList.pop();selected=-1;draw()}}
-$('sound').onclick=()=>{mute=!mute;$('sound').textContent=mute?'×':'♪';fx(580)}
-$('marks').onclick=()=>{marks=!marks;draw()}
+$('sound').onclick=()=>{mute=!mute;$('waves').setAttribute('d',mute?'M16 9L22 15M22 9L16 15':'M16 9Q19 12 16 15M19 5Q26 12 19 19');$('sound').setAttribute('aria-label',mute?'Turn sound on':'Turn sound off');mute?audioFX.stop():audioFX.unlock()}
+$('marks').onclick=()=>{marks=!marks;$('marks').setAttribute('aria-pressed',marks);draw()}
 onresize=()=>{stopPour?.();size();draw()}
 document.addEventListener('click',e=>{
  if(stopPour&&e.target.closest('button:not(.tube)')&& !e.target.closest('#sound')){
@@ -83,7 +80,7 @@ function showGarden(win,index=Math.min(5,Math.floor(Math.max(0,openLevel-1)/12))
  const garden=$('garden'),n=Math.min(12,Math.max(0,openLevel-index*12))
  const title=chapter.titles[index]
  const final=level===levels.length-1
- garden.innerHTML='<div id=scene></div><h2>'+title+' · '+n+' / 12</h2><div id=reward>'+(win?chapter.names[level]:n===12?'Garden complete':'Next · '+chapter.names[index*12+n])+'</div>'+
+ garden.innerHTML='<div id=scene></div><h2>'+title+'<span>'+n+'/12</span></h2><div id=reward>'+(win?celebration(level):n===12?'All 12 treasures found!':'Up next · '+chapter.names[index*12+n])+'</div>'+
  (win?'':'<button id=prev aria-label="Previous garden">‹</button>')+
  '<button class=gold id=next>'+(win?(final?'Play again':n===12?'Next chapter':'Next level'):'Back to puzzle')+'</button>'+
  (win?'':'<button id=forward aria-label="Next garden">›</button>')
@@ -91,8 +88,7 @@ function showGarden(win,index=Math.min(5,Math.floor(Math.max(0,openLevel-1)/12))
  chapter.mount($('scene'),win?n-1:n,index)
  if(win){
  chapter.reveal($('scene'),n)
- const current=$('scene')
- setTimeout(()=>{if(garden.open&&current===$('scene'))fx(820)},450)
+ audioFX.reveal(index,$('scene'))
  }else{
  $('prev').disabled=!index
  $('forward').disabled=index>=5||openLevel<(index+1)*12
@@ -100,8 +96,18 @@ function showGarden(win,index=Math.min(5,Math.floor(Math.max(0,openLevel-1)/12))
  $('forward').onclick=()=>showGarden(false,index+1)
  }
  garden.oncancel=e=>{if(win)e.preventDefault()}
- $('next').onclick=()=>{garden.close();garden.replaceChildren();if(win)start((level+1)%levels.length)}
+ $('next').onclick=()=>{audioFX.stop();garden.close();garden.replaceChildren();if(win)start((level+1)%levels.length)}
  garden.onclose=()=>{if(!garden.open)garden.replaceChildren()}
 }
 
-studio.bind(()=>ctx)
+function celebration(i){
+ const lines=[
+ 'A path to the garden!|The daisies are out!|Roses by the wall!|The pool is in place!|The spring is bubbling!|A new home for the lotus!|The fountain flows!|Golden poppies!|A dash of lavender!|The lanterns are lit!|Look who fluttered in!|Applewood is in bloom!',
+ 'A trail to the sea!|A little shade at last!|Coral bells in bloom!|The lighthouse is up!|A shell from the shore!|A shady spot for two!|Treasure on the beach!|Island flowers in bloom!|A trail of seashells!|Lanterns by the shore!|The beacon is glowing!|Pearl Cove sparkles!',
+ 'The first mossy steps!|Cherry blossoms!|The azaleas are out!|Time for tea!|A lantern for the path!|A pond for the lilies!|Across the moon bridge!|A tiny bonsai!|Pink lilies in bloom!|A pair of lanterns!|Paper lanterns aglow!|A shower of petals!',
+ 'A lane through the fields!|The apples are ripe!|Daisies in the meadow!|Welcome to the cottage!|A barrel of tulips!|Fresh flowers by the cart!|Ready for a ride!|A patch of buttercups!|Tulips along the lane!|The orchard lights are on!|Butterflies in the meadow!|Summer in Tulip Valley!',
+ 'A path through the snow!|The tree is dressed!|Fresh snow!|A gingerbread cottage!|Meet your snowy neighbor!|The sleigh is here!|Presents have arrived!|Little firs in the snow!|More gifts to open!|A warm glow inside!|The village lights are on!|Snowfall in Sugarpine!',
+ 'A path of crystals!|A willow in moonlight!|Moon lilies in bloom!|A fairy has moved in!|Crystals in the grass!|A pool of morning dew!|A flower lights the way!|A ring of mushrooms!|The garden glows!|Two little fairy lights!|Midnight butterflies!|All six gardens are yours!'
+ ]
+ return lines[Math.floor(i/12)].split('|')[i%12]
+}

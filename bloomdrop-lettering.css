@@ -1,0 +1,27 @@
+@font-face{font-family:Petal;src:url(bloomdrop-lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bud;src:url(bloomdrop-fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+body{font:600 17px Bud,sans-serif}
+h1{font:400 min(12.5vw,6.9dvh,68px)/1.12 Petal,sans-serif;letter-spacing:-.045em;transform:rotate(-4deg) skew(-5deg);-webkit-text-stroke:.15em #124d40;color:#fffbe0;filter:drop-shadow(0 .055em #123e34) drop-shadow(0 .045em .025em #62392166)}
+h1 span{color:#ffda57;paint-order:stroke fill}
+h1:after,h1:before{content:'';position:absolute;left:47%;top:-4%;width:.35em;height:.23em;background:linear-gradient(15deg,#67be30,#e2ff72);border:.055em solid #124d40;border-radius:100% 0;transform:rotate(-10deg)}
+h1:before{left:39%;top:0;transform:scale(.82) rotate(-96deg)}
+header small{font:600 min(3.5vw,1.88dvh,17px)/1 Bud,sans-serif;letter-spacing:.07em;border-radius:5px;color:#fffada;background:linear-gradient(#f87735,#c3331a);border:2px solid #922a18;box-shadow:inset 0 1px #ffc56e,0 2px #842c17;text-shadow:0 1px #9b2e14;padding:3px 13px;transform:rotate(-3deg)}
+button:not(.tube),#garden button{font:400 clamp(16px,4.7vw,21px)/1.05 Petal,sans-serif;text-shadow:0 1px #fff6cd}
+header button,.gold,#next,#garden #next{text-shadow:0 2px #0a493f!important}
+button:not(.tube) svg{width:1.12em;height:1.12em;vertical-align:middle;margin:-.13em .24em 0 0;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+header button:not(.tube) svg{margin:0;width:25px;height:25px;filter:drop-shadow(0 2px #0e5341)}
+#info{display:flex;align-items:center;gap:12px;font:400 clamp(20px,3.1dvh,30px) Petal,sans-serif;padding:4px 7px 4px 16px;box-shadow:0 3px #aa6836,0 5px 6px #47231326}
+#info small{font:600 clamp(14px,1.9dvh,19px) Bud,sans-serif;text-transform:none;letter-spacing:0;background:#ffe3a7;border-radius:30px;padding:3px 10px;color:#85401d;margin:0;box-shadow:inset 0 2px #c7964c66}
+#msg{font:600 clamp(14px,4.1vw,19px)/1.12 Bud,sans-serif;letter-spacing:.005em;max-width:95%;padding:6px 14px}
+#msg:empty{visibility:hidden}
+h2,#garden h2,#reward{font:400 28px/1.15 Petal,sans-serif}
+#garden h2{font-size:min(5vw,2.75dvh);box-shadow:0 3px #a36634}
+#garden h2 span{color:#a74421;margin-left:8px}
+#reward{font-size:min(5.6vw,3dvh);padding:2% 1%}
+#garden button{font-size:min(5vw,2.8dvh);padding:2% 7%;margin-bottom:4%}
+#grid button:disabled{font-family:Bud,sans-serif;font-weight:500;color:#846b49;box-shadow:none;background:#efdfbc;border:1px solid #d8bc91}
+#grid button{font-size:18px}
+dialog:not(#garden) h2{margin:0 0 16px}
+#marks[aria-pressed=false] svg{opacity:.45}
+@media(max-height:550px){#info{font-size:18px;padding:1px 6px 1px 12px}#info small{font-size:14px}#msg{font-size:14px;transform:none;padding:2px 10px}h1{font-size:min(8.7dvh,38px)}header button{height:44px;width:44px}#garden{width:50dvh}}
+@media(max-width:360px){footer button:not(.tube){font-size:15px;padding:0 3px}}

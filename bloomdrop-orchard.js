@@ -47,7 +47,7 @@ function butterflies(){
  })
 }
 const assetBase=new URL('.',document.currentScript.src).href
-const sprite=(name,x,y,w,h)=>`<image href="${assetBase}${name}.png" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`
+const sprite=(name,x,y,w,h)=>`<image href="${assetBase}bloomdrop-${name}.png" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`
 function surface(){
  return oval(0,0,108,32,'url(#depth)')+series(23,i=>{
  const x=Math.sin(i*13)*85,y=Math.cos(i*11)*Math.sqrt(1-(x/100)**2)*25

@@ -1,0 +1,10 @@
+.tube{background:var(--back) center/100% 100% no-repeat;filter:drop-shadow(0 5px 3px #34401966)}
+.tube:before,.done:before{inset:auto 1% -3%;width:98%;height:8%;border:0;background:radial-gradient(ellipse,#54381877,transparent 70%);z-index:-1}
+.tube:after{background:var(--front) center/83.333% 94.34% no-repeat;pointer-events:none}
+.tube .glass{inset:24% 6% 6%;border-radius:6% 6% 48% 48% / 4% 4% 7% 7%;overflow:visible;clip-path:inset(-5% 0 0 round 12% 12% 48% 48% / 11% 11% 7% 7%)}
+.tube .glass:after{display:none}
+.tube i,.tube i:last-child{position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:0;color:#180523a8;mix-blend-mode:normal;font-size:calc(var(--w)*.275);font-weight:bold;line-height:1}
+.tube i:before{content:'';position:absolute;inset:-14% 0 0;z-index:-1;background:var(--liquid) center/100% 100% no-repeat}
+.tube.done{filter:drop-shadow(0 0 5px #ffdf46)}
+.done .seal{position:absolute;top:-4%;left:27%;width:46%;height:8%;border:1px solid #ac6020;background:linear-gradient(90deg,#ad6334,#ffe793,#ffae2d,#ba5916);border-radius:32%;z-index:1}
+.tube.up{filter:drop-shadow(0 0 5px white) drop-shadow(0 0 7px #ff9013)}

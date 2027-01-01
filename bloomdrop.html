@@ -33,9 +33,9 @@ dialog::backdrop{background:#103b3299;backdrop-filter:blur(5px)}
 @media(min-aspect-ratio:4/5){body{background-size:cover;background-position:center 46%}}
 @media(max-height:500px){main{grid-template-rows:16% 10% 1fr 8% 12%}header small{display:none}h1{font-size:30px}#info,#msg{padding:1px 10px;font-size:13px}header button{height:44px}}
 </style>
-<link rel=stylesheet href=bloomdrop-orchard.css><main>
-<header><button id=menu aria-label="Levels">⠿</button><div><h1>Bloomdrop</h1></div><button id=sound aria-label="Toggle sound">♪</button></header>
+<link rel=stylesheet href="bloomdrop-orchard.css?v=glass72"><link rel=stylesheet href="bloomdrop-lettering.css?v=glass72"><link rel=stylesheet href="bloomdrop-crystal.css?v=glass72"><main>
+<header><button id=menu aria-label="Levels"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2.5" fill="currentColor" stroke="none"/><rect x="2" y="14" width="8" height="8" rx="2.5" fill="currentColor" stroke="none"/><rect x="14" y="2" width="8" height="8" rx="2.5" fill="currentColor" stroke="none"/><rect x="14" y="14" width="8" height="8" rx="2.5" fill="currentColor" stroke="none"/></svg></button><div><h1>Bloom<span>drop</span></h1></div><button id=sound aria-label="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path id=waves d="M16 9Q19 12 16 15M19 5Q26 12 19 19"/></svg></button></header>
 <div id=info></div><section id=board></section><div id=msg role=status></div>
-<footer><button id=undo>↶ Undo</button><button id=reset>↻ Restart</button><button id=marks>◇ Marks</button></footer></main>
-<dialog></dialog><dialog id=garden></dialog><script src=bloomdrop-orchard.js></script>
-<script src=bloomdrop-levels.js></script><script src=bloomdrop-pour.js></script><script src=bloomdrop-game.js></script></html>
+<footer><button id=undo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 10L9 16M4 10H14A6 6 0 0 1 20 16V19"/></svg>Undo</button><button id=reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14"/></svg>Restart</button><button id=marks aria-pressed=true><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L21 12L12 22L3 12Z"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Symbols</button></footer></main>
+<dialog></dialog><dialog id=garden></dialog><script src="bloomdrop-orchard.js?v=glass72"></script>
+<script src="bloomdrop-levels.js?v=glass72"></script><script src="bloomdrop-crystal.js?v=glass72"></script><script src="bloomdrop-clips.js?v=glass72"></script><script src="bloomdrop-sound.js?v=glass72"></script><script src="bloomdrop-pour.js?v=glass72"></script><script src="bloomdrop-game.js?v=glass72"></script></html>
