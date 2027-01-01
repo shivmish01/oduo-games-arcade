@@ -1,12 +1,29 @@
 const studio=(()=>{
  const gameId=document.currentScript.dataset.game
  let sdk,playing=false,running=false,paused=false,muted=false,ready=false,progress=0,channel,animations=[]
- let clears=0,lastBreak=performance.now()
+ let clears=0,remaining=180000,started=null,pending=false
+ function clock(){
+   const now=performance.now()
+   if(started!==null)remaining-=now-started
+   started=playing&&!paused&&!pending&&!document.hidden&&!document.querySelector('dialog[open]')?now:null
+ }
+ document.addEventListener('visibilitychange',clock)
+ async function levelBreak(){
+   if(pending||clears<3||remaining>0||paused||document.hidden)return
+   if(!sdk?.ads?.available?.('interstitial','level_end'))return
+   pending=true
+   try{
+    const result=await sdk.ads.show({type:'interstitial',placement:'level_end'})
+    remaining=['unavailable','cooldown','error'].includes(result?.status)?30000:180000
+   }catch{remaining=30000}
+   finally{pending=false;clock()}
+ }
  function send(name,data){
    if(!sdk)return
    try{Promise.resolve(sdk[name](data)).catch(console.warn)}catch(e){console.warn(e)}
  }
  function sync(){
+   clock()
    const active=playing&&!paused&&!document.querySelector('dialog[open]')
    if(sdk&&running!==active){running=active;send(active?'gameplayStart':'gameplayStop')}
  }
@@ -45,15 +62,11 @@ const studio=(()=>{
  return {load,bind:f=>channel=f,get paused(){return paused},get quiet(){return muted||paused},
  start(){playing=true;sync()},stop(){playing=false;sync()},
  finish(level){
-  if(!running){playing=false;return}
-  running=playing=false
+  if(!running){playing=false;clock();return}
+  running=playing=false;clock()
   send('gameOver',{level,score:level})
   clears++
-  if(clears<3||performance.now()-lastBreak<120000||paused||document.hidden)return
-  if(sdk.ads?.available?.('interstitial','level_end')){
-   clears=0;lastBreak=performance.now()
-   sdk.ads.show({type:'interstitial',placement:'level_end'}).catch(()=>{})
-  }
+  void levelBreak()
  },
  delay(fn,ms){let last=performance.now();function tick(now){if(!paused)ms-=now-last;last=now;if(ms>0)requestAnimationFrame(tick);else fn()}requestAnimationFrame(tick)}
  }
