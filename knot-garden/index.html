@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Knot Garden</title>
+<link rel="stylesheet" href="ui.css">
+
+<div id="home" class="screen">
+<div id="brand"></div>
+<div id="stack"><div class="wood"></div><div class="wood"></div><canvas class="wood" id="sample" width="600" height="600"></canvas></div>
+<div id="where"></div>
+<button id="play" class="picker"><svg viewBox="0 0 24 24"><path fill="white" d="M6 3L21 12 6 21Z"/></svg><span></span></button>
+<button id="browse"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z"/></svg>Choose a board</button>
+<a id="more" target="_blank" rel="noopener" href="https://vplay.gg/developer/oduo-games">More from Oduo Games</a>
+</div>
+<div id="gallery" class="screen" hidden>
+<button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M14 4l-8 8 8 8M6 12h15"/></svg></button>
+<h2>Choose a board</h2><p id="progress"></p><div id="tiles"></div>
+<dialog id="choice"><button id="close" aria-label="Close">×</button><h2 id="name"></h2><div id="numbers"></div></dialog>
+</div>
+<main id="game" hidden><div><h1>Knot <i>Garden</i><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#7acb27" stroke="#48250d" stroke-width="3" d="M6 41Q-4 30 6 7Q21 14 14 31Q17 9 40 4Q42 28 18 34Z"/><path fill="#d6fa60" d="M18 29Q19 14 37 8Q25 17 18 29M8 30L7 12Q14 19 8 30"/></svg></h1><div id=world></div></div>
+<header><button id="house" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M2 11L12 3l10 8M5 10v11h5v-7h4v7h5V10"/></svg></button><button class=picker id=levels aria-label="Choose level"><span id=current></span><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button><span id=count aria-live=polite></span><button id=sound aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path fill="white" d="M3 9h4l6-5v16l-6-5H3Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M17 10l5 5m0-5-5 5"/></svg></button></header>
+<section><canvas id=board width=1200 height=1200 aria-label="Drag pegs to untangle ropes"></canvas>
+<div id=win hidden><div id=reward hidden></div><h2 id=message></h2><span id=result></span><br><button id=next></button></div></section>
+<footer><button id=undo><svg viewBox="0 0 24 24"><path fill="white" d="M10 4L3 10l7 6V4ZM9 10Q21 9 21 20Q18 14 10 14"/></svg>Undo</button><span id=moves></span><button id=restart><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg>Restart</button></footer>
+<button id="hint" hidden></button><p><span id=tip></span></p></main>
+<script src="game.js"></script>
+<script src="platform.js"></script>
+<script>start(state.level,true);home()</script>
+</html>
